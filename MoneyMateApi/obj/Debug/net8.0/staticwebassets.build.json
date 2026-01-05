@@ -1,0 +1,20 @@
+{
+  "Version": 1,
+  "Hash": "f5GvXJv0uyTsjlxWak5VJby+HyZf94dTA4VgBgSD96g=",
+  "Source": "MoneyMateApi",
+  "BasePath": "_content/MoneyMateApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "MoneyMateApi\\wwwroot",
+      "Source": "MoneyMateApi",
+      "ContentRoot": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\",
+      "BasePath": "_content/MoneyMateApi",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [],
+  "Endpoints": []
+}
