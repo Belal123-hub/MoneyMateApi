@@ -342,3 +342,4 @@ C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\refint\MoneyMa
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.pdb
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.genruntimeconfig.cache
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\ref\MoneyMateApi.dll
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.sourcelink.json

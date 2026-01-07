@@ -21,7 +21,10 @@ namespace DTO.Enums
         SAVINGS,
 
         [JsonPropertyName("investment")]
-        INVESTMENT
+        INVESTMENT,
+        [JsonPropertyName("other")]
+        OTHER
+
     }
 }
 

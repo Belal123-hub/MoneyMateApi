@@ -15,6 +15,13 @@ namespace BLL.Configuration
             builder.Services.AddScoped<IWalletService, WalletService>();
             builder.Services.AddScoped<IFileService, FileService>();
             builder.Services.AddScoped<ITransactionService, TransactionService>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<IBudgetService, BudgetService>();
+            builder.Services.AddScoped<IFinancialSummaryService, FinancialSummaryService>();
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+            builder.Services.AddScoped<ICurrencyService, CurrencyService>();
+            builder.Services.AddScoped<ITagService, TagService>();
+            builder.Services.AddScoped<ICategoryLimitService, CategoryLimitService>();
         }
     }
 }

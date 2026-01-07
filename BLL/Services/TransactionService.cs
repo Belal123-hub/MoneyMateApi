@@ -10,13 +10,20 @@ namespace BLL.Services
     {
         private readonly ApplicationDbContext _context;
         private readonly ILogger<TransactionService> _logger;
+        private readonly IBudgetService _budgetService;
+        private readonly IFinancialSummaryService _financialSummaryService;
+
 
         public TransactionService(
             ApplicationDbContext context,
-            ILogger<TransactionService> logger)
+            ILogger<TransactionService> logger,
+            IBudgetService budgetService,
+            IFinancialSummaryService financialSummaryService)
         {
             _context = context;
             _logger = logger;
+            _budgetService = budgetService;
+            _financialSummaryService = financialSummaryService;
         }
 
         public async Task<TransactionResponse> CreateTransactionAsync(int userId, TransactionCreate request)
@@ -75,7 +82,14 @@ namespace BLL.Services
                 if (wallet.Balance < request.Amount)
                     throw new InvalidOperationException("Insufficient balance");
                 wallet.Balance -= request.Amount;
+                await _budgetService.RecordExpenseAsync(userId, request.Amount);
             }
+
+            await _financialSummaryService.UpdateMonthlySummaryAsync(
+                userId,
+                request.Amount,
+                request.Type,
+                request.WalletId);
 
             // Handle tags
             if (request.Tags.Any())
@@ -152,6 +166,7 @@ namespace BLL.Services
             else if (transaction.Type == TransactionType.EXPENSE)
             {
                 wallet.Balance += transaction.Amount;
+                await _budgetService.ReverseExpenseAsync(userId, transaction.Amount);
             }
 
             // For transfers, we'll handle separately in TransferFundsAsync
@@ -159,6 +174,13 @@ namespace BLL.Services
             {
                 throw new InvalidOperationException("Transfer transactions should be handled through the transfer endpoint");
             }
+
+            // Reverse financial summary
+            await _financialSummaryService.UpdateMonthlySummaryAsync(
+                userId,
+                -transaction.Amount, // Negative amount to reverse
+                transaction.Type,
+                transaction.WalletId);
 
             _context.Transactions.Remove(transaction);
             await _context.SaveChangesAsync();

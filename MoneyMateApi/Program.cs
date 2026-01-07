@@ -10,6 +10,7 @@ using MoneyMateApi;
 using MoneyMateApi.Swagger;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
@@ -31,13 +32,11 @@ builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-        // Use snake_case naming policy to match Python API
         options.JsonSerializerOptions.PropertyNamingPolicy = new SnakeCaseNamingPolicy();
 
         // Add these converters
         options.JsonSerializerOptions.Converters.Add(new DateTimeConverter());
         options.JsonSerializerOptions.Converters.Add(new NullableDateTimeConverter());
-
         // Ignore null values to match Python API
         options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
     });
@@ -124,6 +123,7 @@ builder.Services.AddSwaggerGen(c =>
 
     // Handle IFormFile parameters for file uploads
     c.OperationFilter<FileUploadOperationFilter>();
+    c.SchemaFilter<EnumSchemaFilter>();
 });
 
 // Add CORS policy

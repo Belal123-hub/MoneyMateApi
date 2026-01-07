@@ -32,3 +32,4 @@ C:\Users\Belal\Desktop\MoneyMateApi\BLL\obj\Debug\net8.0\BLL.dll
 C:\Users\Belal\Desktop\MoneyMateApi\BLL\obj\Debug\net8.0\refint\BLL.dll
 C:\Users\Belal\Desktop\MoneyMateApi\BLL\obj\Debug\net8.0\BLL.pdb
 C:\Users\Belal\Desktop\MoneyMateApi\BLL\obj\Debug\net8.0\ref\BLL.dll
+C:\Users\Belal\Desktop\MoneyMateApi\BLL\obj\Debug\net8.0\BLL.sourcelink.json

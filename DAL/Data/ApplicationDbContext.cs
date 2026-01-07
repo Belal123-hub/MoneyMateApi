@@ -18,6 +18,11 @@ namespace DAL.Data
         public DbSet<Tag> Tags { get; set; }
         public DbSet<TransactionTag> TransactionTags { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Budget> Budgets { get; set; }
+        public DbSet<FinancialSummary> FinancialSummaries { get; set; }
+        public DbSet<CategoryLimit> CategoryLimits { get; set; }
+
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -79,6 +84,50 @@ namespace DAL.Data
                 entity.HasIndex(w => new { w.UserId, w.Name })
                     .IsUnique()
                     .HasFilter("\"DeleteDateTime\" IS NULL");
+            });
+            // Configure Budget
+            builder.Entity<Budget>(entity =>
+            {
+                entity.HasIndex(b => b.UserId);
+                entity.HasIndex(b => new { b.UserId, b.Month, b.Year })
+                    .IsUnique()
+                    .HasFilter("\"DeleteDateTime\" IS NULL");
+
+                entity.HasOne(b => b.User)
+                    .WithMany()
+                    .HasForeignKey(b => b.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<FinancialSummary>(entity =>
+            {
+                entity.HasIndex(fs => fs.UserId);
+                entity.HasIndex(fs => new { fs.UserId, fs.Month, fs.Year })
+                    .IsUnique()
+                    .HasFilter("\"DeleteDateTime\" IS NULL");
+
+                entity.HasOne(fs => fs.User)
+                    .WithMany()
+                    .HasForeignKey(fs => fs.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<CategoryLimit>(entity =>
+            {
+                entity.HasIndex(cl => cl.UserId);
+                entity.HasIndex(cl => new { cl.UserId, cl.CategoryId })
+                    .IsUnique()
+                    .HasFilter("\"DeleteDateTime\" IS NULL");
+
+                entity.HasOne(cl => cl.User)
+                    .WithMany()
+                    .HasForeignKey(cl => cl.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(cl => cl.Category)
+                    .WithMany()
+                    .HasForeignKey(cl => cl.CategoryId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
