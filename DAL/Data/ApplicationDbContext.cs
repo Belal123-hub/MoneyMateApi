@@ -21,6 +21,8 @@ namespace DAL.Data
         public DbSet<Budget> Budgets { get; set; }
         public DbSet<FinancialSummary> FinancialSummaries { get; set; }
         public DbSet<CategoryLimit> CategoryLimits { get; set; }
+        public DbSet<MonthlySavingsGoal> MonthlySavingsGoals { get; set; }
+        public DbSet<Goal> Goals { get; set; }
 
 
 
@@ -127,6 +129,30 @@ namespace DAL.Data
                 entity.HasOne(cl => cl.Category)
                     .WithMany()
                     .HasForeignKey(cl => cl.CategoryId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // Configure MonthlySavingsGoal
+            builder.Entity<MonthlySavingsGoal>(entity =>
+            {
+                entity.HasIndex(msg => msg.UserId);
+                entity.HasIndex(msg => new { msg.UserId, msg.Month, msg.Year })
+                    .IsUnique()
+                    .HasFilter("\"DeleteDateTime\" IS NULL");
+
+                entity.HasOne(msg => msg.User)
+                    .WithMany()
+                    .HasForeignKey(msg => msg.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // Configure Goal
+            builder.Entity<Goal>(entity =>
+            {
+                entity.HasIndex(g => g.UserId);
+                entity.HasOne(g => g.User)
+                    .WithMany()
+                    .HasForeignKey(g => g.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }

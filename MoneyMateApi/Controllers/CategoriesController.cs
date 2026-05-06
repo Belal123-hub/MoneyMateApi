@@ -47,14 +47,58 @@ namespace Api.Controllers
         }
 
         /// <summary>
-        /// Get categories by type (INCOME/EXPENSE)
+        /// Get income categories
+        /// </summary>
+        [HttpGet("income")]
+        [SwaggerOperation(Summary = "Get income categories.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(List<CategoryResponse>))]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetIncomeCategories()
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                var categories = await _categoryService.GetCategoriesByTypeAsync(userId, TransactionType.INCOME);
+                return Ok(categories);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting income categories");
+                return Problem("An error occurred while retrieving income categories");
+            }
+        }
+
+        /// <summary>
+        /// Get expense categories
+        /// </summary>
+        [HttpGet("expense")]
+        [SwaggerOperation(Summary = "Get expense categories.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(List<CategoryResponse>))]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetExpenseCategories()
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                var categories = await _categoryService.GetCategoriesByTypeAsync(userId, TransactionType.EXPENSE);
+                return Ok(categories);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting expense categories");
+                return Problem("An error occurred while retrieving expense categories");
+            }
+        }
+
+        /// <summary>
+        /// Get categories by type (INCOME/EXPENSE) - Legacy endpoint
         /// </summary>
         [HttpGet("by-type/{type}")]
         [SwaggerOperation(Summary = "Get categories by type.")]
         [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(List<CategoryResponse>))]
         [SwaggerResponse(StatusCodes.Status400BadRequest)]
         [SwaggerResponse(StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> GetCategoriesByType(TransactionType type) // Back to TransactionType
+        public async Task<IActionResult> GetCategoriesByType(TransactionType type)
         {
             if (type == TransactionType.TRANSFER)
                 return BadRequest("TRANSFER categories are system-only and not returned by this endpoint");

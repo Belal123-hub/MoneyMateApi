@@ -1,5 +1,6 @@
 using DAL.Data;
 using DTO.User;
+using DTO.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -199,34 +200,30 @@ namespace BLL.Services
 
         /// <summary>
         /// Gets user statistics
-        /// Note: Returns 0 for all stats since Wallet/Transaction entities don't exist yet
-        /// This will be updated when those entities are added
         /// </summary>
-        private Task<UserStatsDto> GetUserStatsAsync(int userId)
+        private async Task<UserStatsDto> GetUserStatsAsync(int userId)
         {
-            // TODO: Implement actual stats when Wallet/Transaction entities are added
-            // For now, return zeros as placeholders
-            
-            var stats = new UserStatsDto
+            // Count wallets belonging to the user (exclude soft-deleted wallets)
+            var walletCount = await _context.Wallets
+                .CountAsync(w => w.UserId == userId && w.DeleteDateTime == null);
+
+            // Get all transactions belonging to the user (exclude soft-deleted transactions)
+            var transactions = await _context.Transactions
+                .Where(t => t.UserId == userId && t.IsActive)
+                .ToListAsync();
+
+            // Count transactions by type
+            var totalTransactions = transactions.Count;
+            var expenseCount = transactions.Count(t => t.Type == TransactionType.EXPENSE);
+            var incomeCount = transactions.Count(t => t.Type == TransactionType.INCOME);
+
+            return new UserStatsDto
             {
-                WalletCount = 0,
-                TotalTransactions = 0,
-                ExpenseTransactions = 0,
-                IncomeTransactions = 0
+                WalletCount = walletCount,
+                TotalTransactions = totalTransactions,
+                ExpenseCount = expenseCount,
+                IncomeCount = incomeCount
             };
-
-            return Task.FromResult(stats);
-
-            // Future implementation example:
-            // var walletCount = await _context.Wallets.CountAsync(w => w.UserId == userId);
-            // var transactions = await _context.Transactions.Where(t => t.UserId == userId).ToListAsync();
-            // return new UserStatsDto
-            // {
-            //     WalletCount = walletCount,
-            //     TotalTransactions = transactions.Count,
-            //     ExpenseTransactions = transactions.Count(t => t.Type == TransactionType.Expense),
-            //     IncomeTransactions = transactions.Count(t => t.Type == TransactionType.Income)
-            // };
         }
 
         /// <summary>
@@ -243,9 +240,7 @@ namespace BLL.Services
                 BirthDate = user.BirthDate,  // This can be null
                 AvatarUrl = user.AvatarUrl,  // This can be null
                 DefaultCurrency = string.IsNullOrEmpty(user.DefaultCurrency) ? "USD" : user.DefaultCurrency,
-                IsActive = user.IsActive,
-                CreateDateTime = user.CreateDateTime,
-                ModifyDateTime = user.ModifyDateTime
+                CreateDateTime = user.CreateDateTime
             };
         }
     }

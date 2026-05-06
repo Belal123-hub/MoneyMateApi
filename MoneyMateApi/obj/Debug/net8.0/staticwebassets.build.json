@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "f5GvXJv0uyTsjlxWak5VJby+HyZf94dTA4VgBgSD96g=",
+  "Hash": "+qUscko8pR19eNSbja0XicpgU+lbQat8/o4pWiJYdZk=",
   "Source": "MoneyMateApi",
   "BasePath": "_content/MoneyMateApi",
   "Mode": "Default",
@@ -15,6 +15,111 @@
       "Pattern": "**"
     }
   ],
-  "Assets": [],
-  "Endpoints": []
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "SourceId": "MoneyMateApi",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\",
+      "BasePath": "_content/MoneyMateApi",
+      "RelativePath": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "hasibiky2i",
+      "Integrity": "uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.hasibiky2i.jpg",
+      "AssetFile": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "31852"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 27 Apr 2026 13:27:55 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "hasibiky2i"
+        },
+        {
+          "Name": "label",
+          "Value": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q="
+        }
+      ]
+    },
+    {
+      "Route": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "AssetFile": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "31852"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 27 Apr 2026 13:27:55 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q="
+        }
+      ]
+    }
+  ]
 }

@@ -169,6 +169,112 @@ namespace Api.Controllers
         }
 
         /// <summary>
+        /// Get savings trends over multiple months
+        /// </summary>
+        [HttpGet("savings-trends")]
+        [SwaggerOperation(Summary = "Get savings trends over multiple months.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(DTO.Analytics.SavingsTrendsResponse))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest)]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetSavingsTrends(
+            [FromQuery] int months = 6)
+        {
+            try
+            {
+                if (months < 1 || months > 12)
+                    return BadRequest("Months must be between 1 and 12");
+
+                var userId = GetCurrentUserId();
+                var trends = await _analyticsService.GetSavingsTrendsAsync(userId, months);
+                return Ok(trends);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting savings trends");
+                return Problem("An error occurred while retrieving savings trends");
+            }
+        }
+
+        /// <summary>
+        /// Forecast future savings
+        /// </summary>
+        [HttpGet("forecast/savings")]
+        [SwaggerOperation(Summary = "Forecast future savings based on historical data.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(DTO.Analytics.SavingsForecastResponse))]
+        [SwaggerResponse(StatusCodes.Status400BadRequest)]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> ForecastSavings(
+            [FromQuery] int monthsAhead = 3)
+        {
+            try
+            {
+                if (monthsAhead < 1 || monthsAhead > 12)
+                    return BadRequest("Months ahead must be between 1 and 12");
+
+                var userId = GetCurrentUserId();
+                var forecast = await _analyticsService.ForecastSavingsAsync(userId, monthsAhead);
+                return Ok(forecast);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error forecasting savings");
+                return Problem("An error occurred while forecasting savings");
+            }
+        }
+
+        /// <summary>
+        /// Forecast end-of-month spending
+        /// </summary>
+        [HttpGet("forecast/spending")]
+        [SwaggerOperation(Summary = "Forecast end-of-month spending based on daily average.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(DTO.Analytics.SpendingForecastResponse))]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> ForecastSpending()
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                var forecast = await _analyticsService.ForecastSpendingAsync(userId);
+                return Ok(forecast);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error forecasting spending");
+                return Problem("An error occurred while forecasting spending");
+            }
+        }
+
+        /// <summary>
+        /// Get saving suggestions and opportunities
+        /// </summary>
+        [HttpGet("forecast/suggestions")]
+        [SwaggerOperation(Summary = "Generate saving opportunities and suggestions.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(DTO.Analytics.SavingSuggestionsResponse))]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetSavingSuggestions()
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                var suggestions = await _analyticsService.GetSavingSuggestionsAsync(userId);
+                return Ok(suggestions);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting saving suggestions");
+                return Problem("An error occurred while generating saving suggestions");
+            }
+        }
+
+        /// <summary>
         /// Gets the current user ID from JWT token claims
         /// </summary>
         private int GetCurrentUserId()

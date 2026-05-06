@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using DTO.Converters;  // Add this using
 
@@ -5,9 +6,11 @@ namespace DTO.User
 {
     public class UserResponse
     {
+        [Required]
         [JsonPropertyName("id")]
         public int Id { get; set; }
 
+        [Required]
         [JsonPropertyName("email")]
         public string Email { get; set; } = string.Empty;
 
@@ -31,16 +34,9 @@ namespace DTO.User
         [JsonPropertyName("default_currency")]
         public string DefaultCurrency { get; set; } = "USD";
 
-        [JsonPropertyName("is_active")]
-        public bool IsActive { get; set; } = true;
-
+        [Required]
         [JsonPropertyName("created_at")]
         [JsonConverter(typeof(DateTimeConverter))]
         public DateTime CreateDateTime { get; set; }
-
-        [JsonPropertyName("updated_at")]
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        [JsonConverter(typeof(NullableDateTimeConverter))]
-        public DateTime? ModifyDateTime { get; set; }
     }
 }

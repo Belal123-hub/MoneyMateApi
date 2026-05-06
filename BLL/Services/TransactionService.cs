@@ -12,18 +12,21 @@ namespace BLL.Services
         private readonly ILogger<TransactionService> _logger;
         private readonly IBudgetService _budgetService;
         private readonly IFinancialSummaryService _financialSummaryService;
+        private readonly ISavingsGoalService _savingsGoalService;
 
 
         public TransactionService(
             ApplicationDbContext context,
             ILogger<TransactionService> logger,
             IBudgetService budgetService,
-            IFinancialSummaryService financialSummaryService)
+            IFinancialSummaryService financialSummaryService,
+            ISavingsGoalService savingsGoalService)
         {
             _context = context;
             _logger = logger;
             _budgetService = budgetService;
             _financialSummaryService = financialSummaryService;
+            _savingsGoalService = savingsGoalService;
         }
 
         public async Task<TransactionResponse> CreateTransactionAsync(int userId, TransactionCreate request)
@@ -76,6 +79,8 @@ namespace BLL.Services
             if (request.Type == TransactionType.INCOME)
             {
                 wallet.Balance += request.Amount;
+                // Record savings if it's a savings wallet
+                await _savingsGoalService.RecordSavingsAsync(userId, request.Amount, request.WalletId);
             }
             else if (request.Type == TransactionType.EXPENSE)
             {

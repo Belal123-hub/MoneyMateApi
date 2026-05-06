@@ -74,6 +74,92 @@
   },
   {
     "ContainingType": "Api.Controllers.AnalyticsController",
+    "Method": "ForecastSavings",
+    "RelativePath": "api/analytics/forecast/savings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "monthsAhead",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Analytics.SavingsForecastResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.AnalyticsController",
+    "Method": "ForecastSpending",
+    "RelativePath": "api/analytics/forecast/spending",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Analytics.SpendingForecastResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.AnalyticsController",
+    "Method": "GetSavingSuggestions",
+    "RelativePath": "api/analytics/forecast/suggestions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Analytics.SavingSuggestionsResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.AnalyticsController",
     "Method": "GetMonthlyComparison",
     "RelativePath": "api/analytics/monthly-comparison",
     "HttpMethod": "GET",
@@ -89,6 +175,42 @@
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[DTO.Analytics.MonthlyComparison, DTO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.AnalyticsController",
+    "Method": "GetSavingsTrends",
+    "RelativePath": "api/analytics/savings-trends",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "months",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Analytics.SavingsTrendsResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -175,13 +297,13 @@
     "Parameters": [
       {
         "Name": "model",
-        "Type": "DTO.LoginCredentialsDto",
+        "Type": "DTO.Auth.LoginCredentialsDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "DTO.UserRegisterDto",
+        "Type": "DTO.Auth.LoginResponseDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -195,7 +317,37 @@
         "StatusCode": 400
       },
       {
-        "Type": "DTO.Response",
+        "Type": "DTO.Auth.Response",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 500
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.AuthController",
+    "Method": "Logout",
+    "RelativePath": "api/Auth/logout",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      },
+      {
+        "Type": "DTO.Auth.Response",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -215,13 +367,13 @@
     "Parameters": [
       {
         "Name": "model",
-        "Type": "DTO.RefreshCredentialsDto",
+        "Type": "DTO.Auth.RefreshCredentialsDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "DTO.RefreshCredentialsDto",
+        "Type": "DTO.Auth.LoginResponseDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -245,7 +397,7 @@
         "StatusCode": 403
       },
       {
-        "Type": "DTO.Response",
+        "Type": "DTO.Auth.Response",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -265,13 +417,13 @@
     "Parameters": [
       {
         "Name": "model",
-        "Type": "DTO.UserRegisterDto",
+        "Type": "DTO.Auth.UserRegisterDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "DTO.UserRegisterDto",
+        "Type": "DTO.User.UserResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -285,7 +437,7 @@
         "StatusCode": 400
       },
       {
-        "Type": "DTO.Response",
+        "Type": "DTO.Auth.Response",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -573,6 +725,56 @@
     ]
   },
   {
+    "ContainingType": "Api.Controllers.CategoriesController",
+    "Method": "GetExpenseCategories",
+    "RelativePath": "api/categories/expense",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DTO.Category.CategoryResponse, DTO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.CategoriesController",
+    "Method": "GetIncomeCategories",
+    "RelativePath": "api/categories/income",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DTO.Category.CategoryResponse, DTO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
     "ContainingType": "Api.Controllers.FinancialSummaryController",
     "Method": "GetCurrentSummary",
     "RelativePath": "api/financial_summary/current",
@@ -594,6 +796,181 @@
         "Type": "System.Void",
         "MediaTypes": [],
         "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.GoalsController",
+    "Method": "GetGoals",
+    "RelativePath": "api/goals",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DTO.Goal.GoalResponse, DTO, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.GoalsController",
+    "Method": "CreateGoal",
+    "RelativePath": "api/goals",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "DTO.Goal.GoalCreate",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Goal.GoalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 201
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.GoalsController",
+    "Method": "GetGoal",
+    "RelativePath": "api/goals/{goalId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "goalId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Goal.GoalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 404
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.GoalsController",
+    "Method": "UpdateGoal",
+    "RelativePath": "api/goals/{goalId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "goalId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "DTO.Goal.GoalUpdate",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.Goal.GoalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 404
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.GoalsController",
+    "Method": "DeleteGoal",
+    "RelativePath": "api/goals/{goalId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "goalId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 204
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 404
       }
     ]
   },
@@ -697,6 +1074,67 @@
         "Type": "System.Void",
         "MediaTypes": [],
         "StatusCode": 404
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.SavingsGoalsController",
+    "Method": "GetCurrentSavingsGoal",
+    "RelativePath": "api/savings_goals/current",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.SavingsGoal.SavingsGoalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api.Controllers.SavingsGoalsController",
+    "Method": "UpdateSavingsTarget",
+    "RelativePath": "api/savings_goals/current",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "DTO.SavingsGoal.SavingsGoalUpdate",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DTO.SavingsGoal.SavingsGoalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 400
+      },
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 401
       }
     ]
   },

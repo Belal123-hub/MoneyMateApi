@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace DTO.User
 {
     /// <summary>
@@ -5,10 +7,14 @@ namespace DTO.User
     /// </summary>
     public class UserStatsDto
     {
+        [JsonPropertyName("wallet_count")]
         public int WalletCount { get; set; }
+        [JsonPropertyName("total_transactions")]
         public int TotalTransactions { get; set; }
-        public int ExpenseTransactions { get; set; }
-        public int IncomeTransactions { get; set; }
+        [JsonPropertyName("expense_count")]
+        public int ExpenseCount { get; set; }
+        [JsonPropertyName("income_count")]
+        public int IncomeCount { get; set; }
     }
 }
 

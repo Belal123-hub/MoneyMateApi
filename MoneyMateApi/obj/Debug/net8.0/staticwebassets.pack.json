@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "PackagePath": "staticwebassets\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MoneyMateApi.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MoneyMateApi.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.MoneyMateApi.props",
+      "PackagePath": "build\\MoneyMateApi.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.MoneyMateApi.props",
+      "PackagePath": "buildMultiTargeting\\MoneyMateApi.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.MoneyMateApi.props",
+      "PackagePath": "buildTransitive\\MoneyMateApi.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

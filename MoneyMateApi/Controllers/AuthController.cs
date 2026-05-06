@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using BLL.Services;
 using Swashbuckle.AspNetCore.Annotations;
-using DTO;
+using DTO.User;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Authorization;
+using DTO.Auth;
 
 
 namespace Api.Controllers
@@ -21,7 +23,7 @@ namespace Api.Controllers
         }
         [HttpPost("register")]
         [SwaggerOperation(Summary = "Register new user.")]
-        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(UserRegisterDto))]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(UserResponse))]
         [SwaggerResponse(StatusCodes.Status400BadRequest)]
         [SwaggerResponse(StatusCodes.Status500InternalServerError, "InternalServerError.", typeof(Response))]
         public async Task<IActionResult> Register([FromBody] UserRegisterDto model)
@@ -33,7 +35,8 @@ namespace Api.Controllers
 
             try
             {
-                await _usersService.Register(model);
+                var userResponse = await _usersService.Register(model);
+                return Ok(userResponse);
             }
             catch (ArgumentException ex)
             {
@@ -43,13 +46,11 @@ namespace Api.Controllers
             {
                 return Problem("Something happened during users registration");
             }
-
-            return Ok();
         }
 
         [HttpPost("login")]
         [SwaggerOperation(Summary = "Log in to the system.")]
-        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(UserRegisterDto))]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(LoginResponseDto))]
         [SwaggerResponse(StatusCodes.Status400BadRequest)]
         [SwaggerResponse(StatusCodes.Status500InternalServerError, "InternalServerError.", typeof(Response))]
         public async Task<IActionResult> Login([FromBody] LoginCredentialsDto model)
@@ -70,7 +71,7 @@ namespace Api.Controllers
 
         [HttpPost("refresh")]
         [SwaggerOperation(Summary = "Refresh token.")]
-        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(RefreshCredentialsDto))]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(LoginResponseDto))]
         [SwaggerResponse(StatusCodes.Status400BadRequest)]
         [SwaggerResponse(StatusCodes.Status401Unauthorized)]
         [SwaggerResponse(StatusCodes.Status403Forbidden)]
@@ -88,6 +89,32 @@ namespace Api.Controllers
             catch (KeyNotFoundException ex)
             {
                 return NotFound("User is not found!");
+            }
+            catch (Exception ex)
+            {
+                return Problem();
+            }
+        }
+
+        [Authorize]
+        [HttpGet("logout")]
+        [SwaggerOperation(Summary = "Logout user by invalidating all refresh tokens.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Successfully logged out.")]
+        [SwaggerResponse(StatusCodes.Status401Unauthorized, "Unauthorized.")]
+        [SwaggerResponse(StatusCodes.Status500InternalServerError, "InternalServerError.", typeof(Response))]
+        public async Task<IActionResult> Logout()
+        {
+            try
+            {
+                // Get user ID from JWT token claims
+                var userIdClaim = User.Claims.FirstOrDefault(c => c.Type == "Id")?.Value;
+                if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
+                {
+                    return Unauthorized("Invalid token");
+                }
+
+                await _usersService.Logout(userId);
+                return Ok(new { message = "Successfully logged out" });
             }
             catch (Exception ex)
             {

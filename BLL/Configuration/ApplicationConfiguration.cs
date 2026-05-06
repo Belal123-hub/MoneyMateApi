@@ -22,6 +22,8 @@ namespace BLL.Configuration
             builder.Services.AddScoped<ICurrencyService, CurrencyService>();
             builder.Services.AddScoped<ITagService, TagService>();
             builder.Services.AddScoped<ICategoryLimitService, CategoryLimitService>();
+            builder.Services.AddScoped<ISavingsGoalService, SavingsGoalService>();
+            builder.Services.AddScoped<IGoalService, GoalService>();
         }
     }
 }

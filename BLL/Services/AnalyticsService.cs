@@ -44,17 +44,17 @@ namespace BLL.Services
 
                 // Query expenses by category
                 var expenseResults = await _context.Transactions
-                    .Include(t => t.Category)
                     .Where(t => t.UserId == userId &&
+                               t.IsActive &&
                                t.Type == TransactionType.EXPENSE &&
                                t.TransactionDate.Date >= startDate.Date &&
                                t.TransactionDate.Date <= endDate.Date)
-                    .GroupBy(t => new { t.CategoryId, t.Category.Name, t.Category.Type })
+                    .GroupBy(t => new { t.CategoryId, CategoryName = t.Category.Name, CategoryType = t.Category.Type })
                     .Select(g => new
                     {
                         CategoryId = g.Key.CategoryId,
-                        CategoryName = g.Key.Name,
-                        CategoryType = g.Key.Type,
+                        CategoryName = g.Key.CategoryName,
+                        CategoryType = g.Key.CategoryType,
                         TotalAmount = g.Sum(t => t.Amount),
                         TransactionCount = g.Count()
                     })
@@ -62,17 +62,17 @@ namespace BLL.Services
 
                 // Query incomes by category
                 var incomeResults = await _context.Transactions
-                    .Include(t => t.Category)
                     .Where(t => t.UserId == userId &&
+                               t.IsActive &&
                                t.Type == TransactionType.INCOME &&
                                t.TransactionDate.Date >= startDate.Date &&
                                t.TransactionDate.Date <= endDate.Date)
-                    .GroupBy(t => new { t.CategoryId, t.Category.Name, t.Category.Type })
+                    .GroupBy(t => new { t.CategoryId, CategoryName = t.Category.Name, CategoryType = t.Category.Type })
                     .Select(g => new
                     {
                         CategoryId = g.Key.CategoryId,
-                        CategoryName = g.Key.Name,
-                        CategoryType = g.Key.Type,
+                        CategoryName = g.Key.CategoryName,
+                        CategoryType = g.Key.CategoryType,
                         TotalAmount = g.Sum(t => t.Amount),
                         TransactionCount = g.Count()
                     })
@@ -169,6 +169,7 @@ namespace BLL.Services
                 var selectedMonthData = await _context.Transactions
                     .Include(t => t.Category)
                     .Where(t => t.UserId == userId &&
+                               t.IsActive &&
                                t.TransactionDate.Date >= selectedStart &&
                                t.TransactionDate.Date <= selectedEnd)
                     .GroupBy(t => new { t.CategoryId, t.Category.Name, t.Type })
@@ -185,6 +186,7 @@ namespace BLL.Services
                 var previousMonthData = await _context.Transactions
                     .Include(t => t.Category)
                     .Where(t => t.UserId == userId &&
+                               t.IsActive &&
                                t.TransactionDate.Date >= previousStart &&
                                t.TransactionDate.Date <= previousEnd)
                     .GroupBy(t => new { t.CategoryId, t.Category.Name, t.Type })
@@ -276,6 +278,7 @@ namespace BLL.Services
                 var monthlyData = await _context.Transactions
                     .Include(t => t.Wallet)
                     .Where(t => t.UserId == userId &&
+                               t.IsActive &&
                                t.TransactionDate.Date >= startDate &&
                                t.TransactionDate.Date <= endDate &&
                                (t.Type == TransactionType.INCOME || t.Type == TransactionType.EXPENSE))
@@ -408,6 +411,7 @@ namespace BLL.Services
                     .Include(t => t.Category)
                     .Include(t => t.Wallet)
                     .Where(t => t.UserId == userId &&
+                               t.IsActive &&
                                t.Type == TransactionType.EXPENSE &&
                                t.TransactionDate.Date >= startDate &&
                                t.TransactionDate.Date <= endDate)
@@ -533,6 +537,352 @@ namespace BLL.Services
             {
                 _logger.LogError(ex, "Error getting average spending");
                 throw new Exception("Internal server error while getting average spending", ex);
+            }
+        }
+
+        public async Task<SavingsTrendsResponse> GetSavingsTrendsAsync(int userId, int months)
+        {
+            try
+            {
+                if (months < 1 || months > 12)
+                    throw new ArgumentException("Months parameter must be between 1 and 12");
+
+                var today = DateTime.UtcNow;
+                var endDate = new DateTime(today.Year, today.Month, 1);
+                var startDate = endDate.AddMonths(-(months - 1));
+
+                // Query savings goals for the date range
+                var savingsData = await _context.MonthlySavingsGoals
+                    .Where(g => g.UserId == userId && g.IsActive &&
+                               ((g.Year > startDate.Year) || (g.Year == startDate.Year && g.Month >= startDate.Month)) &&
+                               ((g.Year < endDate.Year) || (g.Year == endDate.Year && g.Month <= endDate.Month)))
+                    .OrderBy(g => g.Year).ThenBy(g => g.Month)
+                    .ToListAsync();
+
+                // Build monthly trends
+                var monthlyTrends = new List<SavingsTrendItem>();
+                var current = startDate;
+                
+                while (current <= endDate)
+                {
+                    var goal = savingsData.FirstOrDefault(g => g.Year == current.Year && g.Month == current.Month);
+                    
+                    var savedAmount = goal?.CurrentSaved ?? 0;
+                    var targetAmount = goal?.TargetAmount ?? 0;
+                    var achievementRate = targetAmount > 0 ? (savedAmount / targetAmount) * 100 : 0;
+
+                    monthlyTrends.Add(new SavingsTrendItem
+                    {
+                        Year = current.Year,
+                        Month = current.Month,
+                        SavedAmount = Math.Round(savedAmount, 2),
+                        TargetAmount = Math.Round(targetAmount, 2),
+                        AchievementRate = Math.Round(achievementRate, 2),
+                        MonthName = $"{current.Year}-{current.Month:00}",
+                        DisplayName = current.ToString("MMM yyyy")
+                    });
+
+                    current = current.AddMonths(1);
+                }
+
+                // Calculate summary
+                var totalSaved = monthlyTrends.Sum(m => m.SavedAmount);
+                var totalTarget = monthlyTrends.Sum(m => m.TargetAmount);
+                var monthsWithTargets = monthlyTrends.Count(m => m.TargetAmount > 0);
+                var avgAchievementRate = monthsWithTargets > 0 
+                    ? monthlyTrends.Where(m => m.TargetAmount > 0).Average(m => m.AchievementRate) 
+                    : 0;
+
+                return new SavingsTrendsResponse
+                {
+                    MonthlyTrends = monthlyTrends,
+                    Summary = new SavingsSummary
+                    {
+                        TotalSaved = Math.Round(totalSaved, 2),
+                        TotalTarget = Math.Round(totalTarget, 2),
+                        AverageAchievementRate = Math.Round(avgAchievementRate, 2),
+                        MonthsTracked = monthlyTrends.Count
+                    },
+                    AnalysisPeriod = new AnalysisPeriod
+                    {
+                        StartDate = startDate.ToString("yyyy-MM-dd"),
+                        EndDate = endDate.ToString("yyyy-MM-dd"),
+                        MonthsAnalyzed = months
+                    }
+                };
+            }
+            catch (ArgumentException ex)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error generating savings trends");
+                throw new Exception("Internal server error while generating savings trends", ex);
+            }
+        }
+
+        public async Task<SavingsForecastResponse> ForecastSavingsAsync(int userId, int monthsAhead)
+        {
+            try
+            {
+                if (monthsAhead < 1 || monthsAhead > 12)
+                    throw new ArgumentException("Months ahead must be between 1 and 12");
+
+                // Get savings wallets only
+                var savingsWallets = await _context.Wallets
+                    .Where(w => w.UserId == userId && w.WalletType == WalletType.SAVINGS && w.DeleteDateTime == null)
+                    .ToListAsync();
+
+                decimal currentSavings = savingsWallets.Sum(w => w.Balance);
+
+                // Get last 6 months of savings data to calculate average
+                var today = DateTime.UtcNow;
+                var startDate = today.AddMonths(-6);
+                
+                var historicalSavings = await _context.MonthlySavingsGoals
+                    .Where(g => g.UserId == userId && g.IsActive &&
+                               ((g.Year > startDate.Year) || (g.Year == startDate.Year && g.Month >= startDate.Month)) &&
+                               ((g.Year < today.Year) || (g.Year == today.Year && g.Month <= today.Month)))
+                    .OrderBy(g => g.Year).ThenBy(g => g.Month)
+                    .ToListAsync();
+
+                // Calculate average monthly saving
+                decimal averageMonthlySaving = 0;
+                if (historicalSavings.Count > 1)
+                {
+                    var totalIncrease = historicalSavings.Last().CurrentSaved - historicalSavings.First().CurrentSaved;
+                    var monthsDiff = historicalSavings.Count - 1;
+                    if (monthsDiff > 0)
+                    {
+                        averageMonthlySaving = totalIncrease / monthsDiff;
+                    }
+                }
+                else if (historicalSavings.Count == 1)
+                {
+                    // If only one month of data, use that month's savings as average
+                    averageMonthlySaving = historicalSavings.First().CurrentSaved;
+                }
+
+                // Generate projections
+                var projections = new List<ForecastMonth>();
+                var cumulativeTotal = currentSavings;
+                var current = today.AddMonths(1);
+
+                for (int i = 0; i < monthsAhead; i++)
+                {
+                    cumulativeTotal += averageMonthlySaving;
+                    
+                    projections.Add(new ForecastMonth
+                    {
+                        Month = current.ToString("MMM yyyy"),
+                        ProjectedAmount = Math.Round(averageMonthlySaving, 2),
+                        CumulativeTotal = Math.Round(Math.Max(0, cumulativeTotal), 2)
+                    });
+
+                    current = current.AddMonths(1);
+                }
+
+                return new SavingsForecastResponse
+                {
+                    CurrentSavings = Math.Round(currentSavings, 2),
+                    AverageMonthlySaving = Math.Round(averageMonthlySaving, 2),
+                    MonthsAhead = monthsAhead,
+                    Projections = projections,
+                    ForecastDate = today.ToString("yyyy-MM-dd")
+                };
+            }
+            catch (ArgumentException ex)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error forecasting savings");
+                throw new Exception("Internal server error while forecasting savings", ex);
+            }
+        }
+
+        public async Task<SpendingForecastResponse> ForecastSpendingAsync(int userId)
+        {
+            try
+            {
+                var today = DateTime.UtcNow;
+                var startDate = new DateTime(today.Year, today.Month, 1);
+                var daysInMonth = DateTime.DaysInMonth(today.Year, today.Month);
+                var daysElapsed = today.Day;
+
+                // Get current month expenses
+                var expenses = await _context.Transactions
+                    .Where(t => t.UserId == userId && 
+                               t.IsActive &&
+                               t.Type == TransactionType.EXPENSE &&
+                               t.TransactionDate.Date >= startDate &&
+                               t.TransactionDate.Date <= today)
+                    .SumAsync(t => t.Amount);
+
+                decimal spentSoFar = await ConvertTransactionAmount(expenses, userId, 
+                    (await _context.Users.FindAsync(userId))?.DefaultCurrency?.ToUpper() ?? "USD");
+                
+                decimal dailyAverage = daysElapsed > 0 ? spentSoFar / daysElapsed : 0;
+                decimal forecastEndOfMonth = dailyAverage * daysInMonth;
+
+                string confidence;
+                if (daysElapsed > 20)
+                    confidence = "high";
+                else if (daysElapsed > 10)
+                    confidence = "medium";
+                else
+                    confidence = "low";
+
+                return new SpendingForecastResponse
+                {
+                    SpentSoFar = Math.Round(spentSoFar, 2),
+                    DailyAverageSpending = Math.Round(dailyAverage, 2),
+                    ForecastEndOfMonth = Math.Round(forecastEndOfMonth, 2),
+                    DaysElapsed = daysElapsed,
+                    DaysInMonth = daysInMonth,
+                    Confidence = confidence
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error forecasting spending");
+                throw new Exception("Internal server error while forecasting spending", ex);
+            }
+        }
+
+        public async Task<SavingSuggestionsResponse> GetSavingSuggestionsAsync(int userId)
+        {
+            try
+            {
+                var suggestions = new List<SuggestionItem>();
+                var today = DateTime.UtcNow;
+                var user = await _context.Users.FindAsync(userId);
+                var displayCurrency = user?.DefaultCurrency?.ToUpper() ?? "USD";
+
+                // Get current month data
+                var startDate = new DateTime(today.Year, today.Month, 1);
+                var endDate = startDate.AddMonths(1).AddDays(-1);
+
+                var currentMonthData = await _context.Transactions
+                    .Where(t => t.UserId == userId && 
+                               t.IsActive &&
+                               t.TransactionDate.Date >= startDate &&
+                               t.TransactionDate.Date <= endDate &&
+                               (t.Type == TransactionType.EXPENSE || t.Type == TransactionType.INCOME))
+                    .ToListAsync();
+
+                var currentExpenses = currentMonthData
+                    .Where(t => t.Type == TransactionType.EXPENSE)
+                    .Sum(t => t.Amount);
+                
+                var currentIncomes = currentMonthData
+                    .Where(t => t.Type == TransactionType.INCOME)
+                    .Sum(t => t.Amount);
+
+                var convertedExpenses = await ConvertTransactionAmount(currentExpenses, userId, displayCurrency);
+                var convertedIncomes = await ConvertTransactionAmount(currentIncomes, userId, displayCurrency);
+                var netFlow = convertedIncomes - convertedExpenses;
+
+                // Get historical average (last 6 months)
+                var historicalStart = startDate.AddMonths(-6);
+                var historicalExpenses = await _context.Transactions
+                    .Where(t => t.UserId == userId &&
+                               t.IsActive &&
+                               t.Type == TransactionType.EXPENSE &&
+                               t.TransactionDate.Date >= historicalStart &&
+                               t.TransactionDate.Date < startDate)
+                    .GroupBy(t => new { t.TransactionDate.Year, t.TransactionDate.Month })
+                    .Select(g => g.Sum(t => t.Amount))
+                    .ToListAsync();
+
+                decimal historicalAverage = historicalExpenses.Any() 
+                    ? historicalExpenses.Average() 
+                    : convertedExpenses;
+                
+                var convertedHistoricalAvg = await ConvertTransactionAmount(
+                    (decimal)historicalAverage, userId, displayCurrency);
+
+                // Rule 1: Overspending Alert
+                if (convertedExpenses > convertedHistoricalAvg * 1.3m)
+                {
+                    var overspendPercentage = ((convertedExpenses - convertedHistoricalAvg) / convertedHistoricalAvg) * 100;
+                    suggestions.Add(new SuggestionItem
+                    {
+                        Type = "alert",
+                        Title = "Overspending detected",
+                        Message = $"You're spending {overspendPercentage:F0}% more than your historical average. Consider reviewing your expenses."
+                    });
+                }
+
+                // Rule 2: Positive Cash Flow - Suggest saving
+                if (netFlow > 0)
+                {
+                    var suggestedSavings = netFlow * 0.5m;
+                    suggestions.Add(new SuggestionItem
+                    {
+                        Type = "suggestion",
+                        Title = "Positive cash flow opportunity",
+                        Message = $"You have a surplus of {netFlow:F2} {displayCurrency}. Consider saving {suggestedSavings:F2} this month.",
+                        Amount = suggestedSavings
+                    });
+                }
+
+                // Rule 3: High spending category alert
+                if (convertedExpenses > 0)
+                {
+                    var topCategory = await _context.Transactions
+                        .Include(t => t.Category)
+                        .Where(t => t.UserId == userId &&
+                                   t.IsActive &&
+                                   t.Type == TransactionType.EXPENSE &&
+                                   t.TransactionDate.Date >= startDate &&
+                                   t.TransactionDate.Date <= endDate)
+                        .GroupBy(t => new { t.CategoryId, t.Category.Name })
+                        .Select(g => new { CategoryId = g.Key.CategoryId, CategoryName = g.Key.Name, Total = g.Sum(t => t.Amount) })
+                        .OrderByDescending(g => g.Total)
+                        .FirstOrDefaultAsync();
+
+                    if (topCategory != null)
+                    {
+                        var convertedTopCategory = await ConvertTransactionAmount(topCategory.Total, userId, displayCurrency);
+                        var categoryPercentage = (convertedTopCategory / convertedExpenses) * 100;
+
+                        if (categoryPercentage > 40)
+                        {
+                            suggestions.Add(new SuggestionItem
+                            {
+                                Type = "opportunity",
+                                Title = "High spending category",
+                                Message = $"{topCategory.CategoryName} accounts for {categoryPercentage:F0}% of your expenses. Look for ways to reduce spending here.",
+                                Amount = convertedTopCategory
+                            });
+                        }
+                    }
+                }
+
+                // Add default positive message if no suggestions
+                if (!suggestions.Any())
+                {
+                    suggestions.Add(new SuggestionItem
+                    {
+                        Type = "suggestion",
+                        Title = "Great job!",
+                        Message = "Your spending is within normal range. Keep tracking your finances!"
+                    });
+                }
+
+                return new SavingSuggestionsResponse
+                {
+                    Suggestions = suggestions,
+                    GeneratedAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ")
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error generating saving suggestions");
+                throw new Exception("Internal server error while generating saving suggestions", ex);
             }
         }
 
