@@ -70,6 +70,8 @@ namespace DAL.Data
 
         public virtual ICollection<Transaction> Transactions { get; set; }
 
+        public virtual ICollection<WalletMember> Members { get; set; } = new List<WalletMember>();
+
         // IBaseEntity implementation
         public DateTime CreateDateTime { get; set; }
         public DateTime ModifyDateTime { get; set; }

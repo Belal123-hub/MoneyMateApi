@@ -35,6 +35,16 @@ namespace DTO.Wallet
         [JsonPropertyName("user_id")]
         public int UserId { get; set; }
 
+        [JsonPropertyName("owner_user_id")]
+        public int? OwnerUserId { get; set; }
+
+        [JsonPropertyName("is_shared")]
+        public bool IsShared { get; set; }
+
+        /// <summary>For current user: "admin" | "editor" | "viewer"</summary>
+        [JsonPropertyName("my_role")]
+        public string? MyRole { get; set; }
+
         [JsonPropertyName("created_at")]
         public DateTime CreatedAt { get; set; }
     }

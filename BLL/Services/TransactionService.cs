@@ -13,6 +13,7 @@ namespace BLL.Services
         private readonly IBudgetService _budgetService;
         private readonly IFinancialSummaryService _financialSummaryService;
         private readonly ISavingsGoalService _savingsGoalService;
+        private readonly IWalletPermissionService _walletPermissions;
 
 
         public TransactionService(
@@ -20,24 +21,30 @@ namespace BLL.Services
             ILogger<TransactionService> logger,
             IBudgetService budgetService,
             IFinancialSummaryService financialSummaryService,
-            ISavingsGoalService savingsGoalService)
+            ISavingsGoalService savingsGoalService,
+            IWalletPermissionService walletPermissions)
         {
             _context = context;
             _logger = logger;
             _budgetService = budgetService;
             _financialSummaryService = financialSummaryService;
             _savingsGoalService = savingsGoalService;
+            _walletPermissions = walletPermissions;
         }
 
         public async Task<TransactionResponse> CreateTransactionAsync(int userId, TransactionCreate request)
         {
             _logger.LogInformation($"Creating transaction. UserId: {userId}, CategoryId: {request.CategoryId}, Type: {request.Type}");
 
+            await _walletPermissions.EnsureCanEditTransactionsAsync(userId, request.WalletId);
+
             var wallet = await _context.Wallets
-                .FirstOrDefaultAsync(w => w.Id == request.WalletId && w.UserId == userId);
+                .FirstOrDefaultAsync(w => w.Id == request.WalletId && w.DeleteDateTime == null);
 
             if (wallet == null)
                 throw new KeyNotFoundException("Wallet not found or you don't have permission");
+
+            var ownerUserId = wallet.UserId;
 
             // Debug: check what categories exist
             var allCategories = await _context.Categories.ToListAsync();
@@ -79,19 +86,18 @@ namespace BLL.Services
             if (request.Type == TransactionType.INCOME)
             {
                 wallet.Balance += request.Amount;
-                // Record savings if it's a savings wallet
-                await _savingsGoalService.RecordSavingsAsync(userId, request.Amount, request.WalletId);
+                await _savingsGoalService.RecordSavingsAsync(ownerUserId, request.Amount, request.WalletId);
             }
             else if (request.Type == TransactionType.EXPENSE)
             {
                 if (wallet.Balance < request.Amount)
                     throw new InvalidOperationException("Insufficient balance");
                 wallet.Balance -= request.Amount;
-                await _budgetService.RecordExpenseAsync(userId, request.Amount);
+                await _budgetService.RecordExpenseAsync(ownerUserId, request.Amount);
             }
 
             await _financialSummaryService.UpdateMonthlySummaryAsync(
-                userId,
+                ownerUserId,
                 request.Amount,
                 request.Type,
                 request.WalletId);
@@ -113,15 +119,17 @@ namespace BLL.Services
 
         public async Task<List<TransactionResponse>> GetWalletTransactionsAsync(int userId, int walletId, int limit = 10)
         {
+            await _walletPermissions.EnsureCanViewWalletAsync(userId, walletId);
+
             var wallet = await _context.Wallets
-                .FirstOrDefaultAsync(w => w.Id == walletId && w.UserId == userId);
+                .FirstOrDefaultAsync(w => w.Id == walletId && w.DeleteDateTime == null);
 
             if (wallet == null)
                 throw new KeyNotFoundException("Wallet not found or you don't have permission");
 
             var transactions = await _context.Transactions
                 .Include(t => t.Tags)
-                .Where(t => t.WalletId == walletId && t.UserId == userId)
+                .Where(t => t.WalletId == walletId)
                 .OrderByDescending(t => t.TransactionDate)
                 .ThenByDescending(t => t.Id)
                 .Take(limit)
@@ -156,12 +164,15 @@ namespace BLL.Services
         {
             var transaction = await _context.Transactions
                 .Include(t => t.Wallet)
-                .FirstOrDefaultAsync(t => t.Id == transactionId && t.UserId == userId);
+                .FirstOrDefaultAsync(t => t.Id == transactionId);
 
             if (transaction == null)
                 throw new KeyNotFoundException("Transaction not found");
 
+            await _walletPermissions.EnsureCanEditTransactionsAsync(userId, transaction.WalletId);
+
             var wallet = transaction.Wallet;
+            var ownerUserId = wallet.UserId;
 
             // Reverse transaction effect on wallet balance
             if (transaction.Type == TransactionType.INCOME)
@@ -171,7 +182,7 @@ namespace BLL.Services
             else if (transaction.Type == TransactionType.EXPENSE)
             {
                 wallet.Balance += transaction.Amount;
-                await _budgetService.ReverseExpenseAsync(userId, transaction.Amount);
+                await _budgetService.ReverseExpenseAsync(ownerUserId, transaction.Amount);
             }
 
             // For transfers, we'll handle separately in TransferFundsAsync
@@ -182,8 +193,8 @@ namespace BLL.Services
 
             // Reverse financial summary
             await _financialSummaryService.UpdateMonthlySummaryAsync(
-                userId,
-                -transaction.Amount, // Negative amount to reverse
+                ownerUserId,
+                -transaction.Amount,
                 transaction.Type,
                 transaction.WalletId);
 
@@ -196,14 +207,17 @@ namespace BLL.Services
             if (request.SourceWalletId == request.DestinationWalletId)
                 throw new ArgumentException("Cannot transfer to the same wallet");
 
+            await _walletPermissions.EnsureCanEditTransactionsAsync(userId, request.SourceWalletId);
+            await _walletPermissions.EnsureCanEditTransactionsAsync(userId, request.DestinationWalletId);
+
             var sourceWallet = await _context.Wallets
-                .FirstOrDefaultAsync(w => w.Id == request.SourceWalletId && w.UserId == userId);
+                .FirstOrDefaultAsync(w => w.Id == request.SourceWalletId && w.DeleteDateTime == null);
 
             if (sourceWallet == null)
                 throw new KeyNotFoundException("Source wallet not found");
 
             var destinationWallet = await _context.Wallets
-                .FirstOrDefaultAsync(w => w.Id == request.DestinationWalletId && w.UserId == userId);
+                .FirstOrDefaultAsync(w => w.Id == request.DestinationWalletId && w.DeleteDateTime == null);
 
             if (destinationWallet == null)
                 throw new KeyNotFoundException("Destination wallet not found");

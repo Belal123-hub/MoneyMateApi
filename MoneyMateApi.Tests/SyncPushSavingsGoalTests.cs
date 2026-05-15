@@ -4,6 +4,7 @@ using DTO.Enums;
 using DTO.Sync;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using System.Text.Json;
 using Xunit;
 
@@ -154,7 +155,11 @@ public class SyncPushSavingsGoalTests
         };
 
         var savings = new SavingsGoalService(ctx, NullLogger<SavingsGoalService>.Instance);
-        var sync = new SyncService(ctx, NullLogger<SyncService>.Instance, savings);
+        var walletSvcMock = new Mock<IWalletService>();
+        walletSvcMock.Setup(w => w.GetAccessibleWalletIdsAsync(It.IsAny<int>()))
+            .ReturnsAsync(new List<int> { walletId });
+        var perm = new WalletPermissionService(ctx);
+        var sync = new SyncService(ctx, NullLogger<SyncService>.Instance, savings, walletSvcMock.Object, perm);
 
         var response = await sync.PushChangesAsync(userId, request);
 
@@ -195,7 +200,11 @@ public class SyncPushSavingsGoalTests
         };
 
         var savings = new SavingsGoalService(ctx, NullLogger<SavingsGoalService>.Instance);
-        var sync = new SyncService(ctx, NullLogger<SyncService>.Instance, savings);
+        var walletSvcMock = new Mock<IWalletService>();
+        walletSvcMock.Setup(w => w.GetAccessibleWalletIdsAsync(It.IsAny<int>()))
+            .ReturnsAsync(new List<int> { walletId });
+        var perm = new WalletPermissionService(ctx);
+        var sync = new SyncService(ctx, NullLogger<SyncService>.Instance, savings, walletSvcMock.Object, perm);
 
         var r1 = await sync.PushChangesAsync(userId, new SyncPushRequest { Operations = [op] });
         var r2 = await sync.PushChangesAsync(userId, new SyncPushRequest { Operations = [op] });

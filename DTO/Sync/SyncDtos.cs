@@ -68,6 +68,9 @@ namespace DTO.Sync
         [JsonPropertyName("wallets")]
         public List<WalletResponse> Wallets { get; set; } = new();
 
+        [JsonPropertyName("wallet_members")]
+        public List<WalletMemberSyncResponse> WalletMembers { get; set; } = new();
+
         [JsonPropertyName("goals")]
         public List<GoalResponse> Goals { get; set; } = new();
 
@@ -92,6 +95,9 @@ namespace DTO.Sync
 
         [JsonPropertyName("wallets")]
         public List<WalletResponse> Wallets { get; set; } = new();
+
+        [JsonPropertyName("wallet_members")]
+        public List<WalletMemberSyncResponse> WalletMembers { get; set; } = new();
 
         [JsonPropertyName("goals")]
         public List<GoalResponse> Goals { get; set; } = new();

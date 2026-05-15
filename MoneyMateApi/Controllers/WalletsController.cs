@@ -1,6 +1,7 @@
 using BLL.Services;
 using DTO.Wallet;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using System.Security.Claims;
@@ -100,10 +101,149 @@ namespace Api.Controllers
                 var wallets = await _walletService.GetWalletsAsync(userId);
                 return Ok(wallets);
             }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error getting wallets");
                 return Problem("An error occurred while retrieving wallets");
+            }
+        }
+
+        /// <summary>Wallets shared with the current user (excludes wallets you own).</summary>
+        [HttpGet("shared")]
+        [SwaggerOperation(Summary = "List wallets shared with the current user.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(List<WalletResponse>))]
+        public async Task<IActionResult> GetSharedWallets()
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                return Ok(await _walletService.GetSharedWalletsAsync(userId));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting shared wallets");
+                return Problem("An error occurred while retrieving shared wallets");
+            }
+        }
+
+        /// <summary>Share a wallet with another user by email.</summary>
+        [HttpPost("{walletId}/share")]
+        [SwaggerOperation(Summary = "Share wallet with another user (owner only).")]
+        [SwaggerResponse(StatusCodes.Status204NoContent)]
+        [SwaggerResponse(StatusCodes.Status400BadRequest)]
+        [SwaggerResponse(StatusCodes.Status403Forbidden)]
+        [SwaggerResponse(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ShareWallet(int walletId, [FromBody] ShareWalletRequest request)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                var userId = GetCurrentUserId();
+                await _walletService.ShareWalletAsync(userId, walletId, request);
+                return NoContent();
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error sharing wallet");
+                return Problem("An error occurred while sharing the wallet");
+            }
+        }
+
+        [HttpGet("{walletId}/members")]
+        [SwaggerOperation(Summary = "List wallet members.")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(List<WalletMemberResponse>))]
+        public async Task<IActionResult> GetWalletMembers(int walletId)
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                return Ok(await _walletService.GetWalletMembersAsync(userId, walletId));
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting wallet members");
+                return Problem("An error occurred while retrieving members");
+            }
+        }
+
+        [HttpPut("{walletId}/members/{memberUserId}")]
+        [SwaggerOperation(Summary = "Update a member role (owner only).")]
+        [SwaggerResponse(StatusCodes.Status200OK, "Success.", typeof(WalletMemberResponse))]
+        public async Task<IActionResult> UpdateWalletMember(int walletId, int memberUserId, [FromBody] UpdateWalletMemberRoleRequest request)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            try
+            {
+                var userId = GetCurrentUserId();
+                var updated = await _walletService.UpdateWalletMemberRoleAsync(userId, walletId, memberUserId, request);
+                return Ok(updated);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating wallet member");
+                return Problem("An error occurred while updating the member");
+            }
+        }
+
+        [HttpDelete("{walletId}/members/{memberUserId}")]
+        [SwaggerOperation(Summary = "Remove a wallet member (owner only).")]
+        [SwaggerResponse(StatusCodes.Status204NoContent)]
+        public async Task<IActionResult> RemoveWalletMember(int walletId, int memberUserId)
+        {
+            try
+            {
+                var userId = GetCurrentUserId();
+                await _walletService.RemoveWalletMemberAsync(userId, walletId, memberUserId);
+                return NoContent();
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error removing wallet member");
+                return Problem("An error occurred while removing the member");
             }
         }
 
@@ -126,6 +266,10 @@ namespace Api.Controllers
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
             }
             catch (Exception ex)
             {
@@ -153,6 +297,10 @@ namespace Api.Controllers
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
             }
             catch (Exception ex)
             {
@@ -188,6 +336,10 @@ namespace Api.Controllers
             {
                 return NotFound(ex.Message);
             }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
+            }
             catch (ArgumentException ex)
             {
                 return Conflict(ex.Message);
@@ -218,6 +370,10 @@ namespace Api.Controllers
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message);
             }
             catch (Exception ex)
             {

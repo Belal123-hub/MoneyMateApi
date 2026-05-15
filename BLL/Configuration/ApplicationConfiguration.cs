@@ -12,6 +12,7 @@ namespace BLL.Configuration
         {
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<IUserService, UserService>();
+            builder.Services.AddScoped<IWalletPermissionService, WalletPermissionService>();
             builder.Services.AddScoped<IWalletService, WalletService>();
             builder.Services.AddScoped<IFileService, FileService>();
             builder.Services.AddScoped<ITransactionService, TransactionService>();

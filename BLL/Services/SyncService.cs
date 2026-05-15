@@ -16,15 +16,21 @@ namespace BLL.Services
         private readonly ApplicationDbContext _context;
         private readonly ILogger<SyncService> _logger;
         private readonly ISavingsGoalService _savingsGoalService;
+        private readonly IWalletService _walletService;
+        private readonly IWalletPermissionService _walletPermissions;
 
         public SyncService(
             ApplicationDbContext context,
             ILogger<SyncService> logger,
-            ISavingsGoalService savingsGoalService)
+            ISavingsGoalService savingsGoalService,
+            IWalletService walletService,
+            IWalletPermissionService walletPermissions)
         {
             _context = context;
             _logger = logger;
             _savingsGoalService = savingsGoalService;
+            _walletService = walletService;
+            _walletPermissions = walletPermissions;
         }
 
         public async Task<SyncPushResponse> PushChangesAsync(int userId, SyncPushRequest request)
@@ -91,6 +97,7 @@ namespace BLL.Services
             response.Goals = changedResources.Goals;
             response.Categories = changedResources.Categories;
             response.Tags = changedResources.Tags;
+            response.WalletMembers = changedResources.WalletMembers;
             response.ServerTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
             return response;
@@ -106,15 +113,28 @@ namespace BLL.Services
 
         private async Task<SyncChangesResponse> GetChangesByDateAsync(int userId, DateTime since)
         {
+            var accessibleWalletIds = (await _walletService.GetAccessibleWalletIdsAsync(userId)).ToHashSet();
+
             var transactions = await _context.Transactions
                 .Include(t => t.Tags)
-                .Where(t => t.UserId == userId && (t.ModifyDateTime > since || (t.DeleteDateTime.HasValue && t.DeleteDateTime > since)))
+                .Where(t =>
+                    (t.ModifyDateTime > since || (t.DeleteDateTime.HasValue && t.DeleteDateTime > since))
+                    && (t.UserId == userId || accessibleWalletIds.Contains(t.WalletId)))
                 .OrderByDescending(t => t.ModifyDateTime)
                 .ToListAsync();
 
             var wallets = await _context.Wallets
-                .Where(w => w.UserId == userId && (w.ModifyDateTime > since || (w.DeleteDateTime.HasValue && w.DeleteDateTime > since)))
+                .Where(w =>
+                    accessibleWalletIds.Contains(w.Id)
+                    && (w.ModifyDateTime > since || (w.DeleteDateTime.HasValue && w.DeleteDateTime > since)))
                 .OrderByDescending(w => w.ModifyDateTime)
+                .ToListAsync();
+
+            var walletMembers = await _context.WalletMembers
+                .Where(m =>
+                    accessibleWalletIds.Contains(m.WalletId)
+                    && m.ModifyDateTime > since)
+                .OrderByDescending(m => m.ModifyDateTime)
                 .ToListAsync();
 
             var goals = await _context.Goals
@@ -133,10 +153,15 @@ namespace BLL.Services
                 .OrderByDescending(t => t.ModifyDateTime)
                 .ToListAsync();
 
+            var walletResponses = new List<WalletResponse>();
+            foreach (var w in wallets)
+                walletResponses.Add(await MapWalletAsync(w, userId));
+
             return new SyncChangesResponse
             {
                 Transactions = transactions.Select(MapTransaction).ToList(),
-                Wallets = wallets.Select(MapWallet).ToList(),
+                Wallets = walletResponses,
+                WalletMembers = walletMembers.Select(MapWalletMember).ToList(),
                 Goals = goals.Select(MapGoal).ToList(),
                 Categories = categories.Select(MapCategory).ToList(),
                 Tags = tags.Select(MapTag).ToList()
@@ -629,8 +654,9 @@ namespace BLL.Services
             };
         }
 
-        private static WalletResponse MapWallet(Wallet wallet)
+        private async Task<WalletResponse> MapWalletAsync(Wallet wallet, int viewerUserId)
         {
+            var myRole = await _walletPermissions.GetMyRoleStringAsync(viewerUserId, wallet.Id);
             return new WalletResponse
             {
                 Id = wallet.Id,
@@ -641,9 +667,23 @@ namespace BLL.Services
                 CardNumber = wallet.CardNumber,
                 Color = wallet.Color,
                 UserId = wallet.UserId,
+                OwnerUserId = wallet.UserId,
+                IsShared = wallet.UserId != viewerUserId,
+                MyRole = myRole,
                 CreatedAt = wallet.CreateDateTime
             };
         }
+
+        private static WalletMemberSyncResponse MapWalletMember(WalletMember m) => new()
+        {
+            Id = m.Id,
+            WalletId = m.WalletId,
+            UserId = m.UserId,
+            Role = m.Role,
+            JoinedAt = m.JoinedAt,
+            IsActive = m.IsActive,
+            ModifyDateTime = m.ModifyDateTime
+        };
 
         private static GoalResponse MapGoal(Goal goal)
         {

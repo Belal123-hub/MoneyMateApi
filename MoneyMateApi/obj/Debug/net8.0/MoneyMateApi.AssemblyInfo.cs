@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MoneyMateApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f1cd4d915920fbc53cea0350f46b8bb47e5968b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a03ba7b7797d22ee61c8ee9e88cf4090891ebb86")]
 [assembly: System.Reflection.AssemblyProductAttribute("MoneyMateApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MoneyMateApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

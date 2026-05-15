@@ -23,6 +23,7 @@ namespace DAL.Data
         public DbSet<CategoryLimit> CategoryLimits { get; set; }
         public DbSet<MonthlySavingsGoal> MonthlySavingsGoals { get; set; }
         public DbSet<Goal> Goals { get; set; }
+        public DbSet<WalletMember> WalletMembers { get; set; }
 
 
 
@@ -153,6 +154,25 @@ namespace DAL.Data
                 entity.HasOne(g => g.User)
                     .WithMany()
                     .HasForeignKey(g => g.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<WalletMember>(entity =>
+            {
+                entity.HasIndex(m => m.WalletId);
+                entity.HasIndex(m => m.UserId);
+                entity.HasIndex(m => new { m.WalletId, m.UserId })
+                    .IsUnique()
+                    .HasFilter("\"IsActive\" = true");
+
+                entity.HasOne(m => m.Wallet)
+                    .WithMany(w => w.Members)
+                    .HasForeignKey(m => m.WalletId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(m => m.User)
+                    .WithMany()
+                    .HasForeignKey(m => m.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }
