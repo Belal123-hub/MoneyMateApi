@@ -3,8 +3,8 @@
   "ManifestType": "Build",
   "Endpoints": [
     {
-      "Route": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.hasibiky2i.jpg",
-      "AssetFile": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Route": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.5npcqmsrcu.jpg",
+      "AssetFile": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -17,7 +17,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "31852"
+          "Value": "82438"
         },
         {
           "Name": "Content-Type",
@@ -25,31 +25,31 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=\""
+          "Value": "\"LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 27 Apr 2026 13:27:55 GMT"
+          "Value": "Fri, 08 May 2026 05:49:26 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "hasibiky2i"
+          "Value": "5npcqmsrcu"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q="
+          "Value": "sha256-LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE="
         },
         {
           "Name": "label",
-          "Value": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg"
+          "Value": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg"
         }
       ]
     },
     {
-      "Route": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
-      "AssetFile": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Route": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
+      "AssetFile": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -62,7 +62,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "31852"
+          "Value": "82438"
         },
         {
           "Name": "Content-Type",
@@ -70,17 +70,17 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=\""
+          "Value": "\"LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 27 Apr 2026 13:27:55 GMT"
+          "Value": "Fri, 08 May 2026 05:49:26 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q="
+          "Value": "sha256-LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE="
         }
       ]
     }

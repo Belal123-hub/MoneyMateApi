@@ -329,13 +329,6 @@ C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\scopedcss\bund
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.MoneyMateApi.Microsoft.AspNetCore.StaticWebAssets.props
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.MoneyMateApi.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.build.MoneyMateApi.props
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.MoneyMateApi.props
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.MoneyMateApi.props
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.pack.json
-C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMat.4CFA89BD.Up2Date
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.dll
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\refint\MoneyMateApi.dll
@@ -343,3 +336,10 @@ C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.p
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.genruntimeconfig.cache
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\ref\MoneyMateApi.dll
 C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\MoneyMateApi.sourcelink.json
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.MoneyMateApi.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.MoneyMateApi.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.build.MoneyMateApi.props
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.MoneyMateApi.props
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.MoneyMateApi.props
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\Belal\Desktop\MoneyMateApi\MoneyMateApi\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

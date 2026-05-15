@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using DTO.Converters;
 
 namespace DTO.Wallet
 {
@@ -17,6 +18,7 @@ namespace DTO.Wallet
         public int WalletsCount { get; set; }
 
         [JsonPropertyName("breakdown")]
+        [JsonConverter(typeof(DictionaryStringDecimalConverter))]
         public Dictionary<string, decimal> Breakdown { get; set; } = new Dictionary<string, decimal>();
     }
 }

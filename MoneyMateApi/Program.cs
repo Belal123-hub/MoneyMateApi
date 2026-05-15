@@ -152,7 +152,11 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseHttpsRedirection();
+// In Development, skip HTTPS redirection so LAN devices (e.g. phones) can use http://<PC_IP>:5143 without a trusted dev certificate.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 // Enable CORS
 app.UseCors("AllowAll");

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "+qUscko8pR19eNSbja0XicpgU+lbQat8/o4pWiJYdZk=",
+  "Hash": "bVwVxxfttX2Ex2wydRx06rznOcC9zGAPiZJ/VAXCBw0=",
   "Source": "MoneyMateApi",
   "BasePath": "_content/MoneyMateApi",
   "Mode": "Default",
@@ -17,12 +17,12 @@
   ],
   "Assets": [
     {
-      "Identity": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Identity": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
       "SourceId": "MoneyMateApi",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\",
       "BasePath": "_content/MoneyMateApi",
-      "RelativePath": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6#[.{fingerprint}]?.jpg",
+      "RelativePath": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3#[.{fingerprint}]?.jpg",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -31,17 +31,17 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "hasibiky2i",
-      "Integrity": "uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=",
+      "Fingerprint": "5npcqmsrcu",
+      "Integrity": "LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg"
+      "OriginalItemSpec": "wwwroot\\static\\avatars\\a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg"
     }
   ],
   "Endpoints": [
     {
-      "Route": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.hasibiky2i.jpg",
-      "AssetFile": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Route": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.5npcqmsrcu.jpg",
+      "AssetFile": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -50,7 +50,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "31852"
+          "Value": "82438"
         },
         {
           "Name": "Content-Type",
@@ -58,11 +58,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=\""
+          "Value": "\"LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 27 Apr 2026 13:27:55 GMT"
+          "Value": "Fri, 08 May 2026 05:49:26 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -72,21 +72,21 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "hasibiky2i"
+          "Value": "5npcqmsrcu"
         },
         {
           "Name": "label",
-          "Value": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg"
+          "Value": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q="
+          "Value": "sha256-LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE="
         }
       ]
     },
     {
-      "Route": "static/avatars/241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
-      "AssetFile": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\241bc89d-c306-4285-93fd-c81b8b944bd6.jpg",
+      "Route": "static/avatars/a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
+      "AssetFile": "C:\\Users\\Belal\\Desktop\\MoneyMateApi\\MoneyMateApi\\wwwroot\\static\\avatars\\a67dc7b7-ce53-43b3-b7c7-bbe4104dcaf3.jpg",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -95,7 +95,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "31852"
+          "Value": "82438"
         },
         {
           "Name": "Content-Type",
@@ -103,11 +103,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q=\""
+          "Value": "\"LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 27 Apr 2026 13:27:55 GMT"
+          "Value": "Fri, 08 May 2026 05:49:26 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -117,7 +117,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-uZKylTx2+kIOzChpyGNOZrQJp5onL565zH4YfHqQW9Q="
+          "Value": "sha256-LwFoOYncMC2BwHbDnqYYvwY5fqmfQIwOPfCp0fhATqE="
         }
       ]
     }

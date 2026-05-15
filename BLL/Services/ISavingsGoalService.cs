@@ -8,5 +8,6 @@ namespace BLL.Services
         Task<SavingsGoalResponse> GetCurrentSavingsGoalAsync(int userId);
         Task<SavingsGoalResponse> UpdateSavingsTargetAsync(int userId, decimal targetAmount);
         Task RecordSavingsAsync(int userId, decimal amount, int walletId);
+        Task RecalculateSavingsGoalForUserMonthAsync(int userId, int year, int month);
     }
 }

@@ -24,6 +24,7 @@ namespace BLL.Configuration
             builder.Services.AddScoped<ICategoryLimitService, CategoryLimitService>();
             builder.Services.AddScoped<ISavingsGoalService, SavingsGoalService>();
             builder.Services.AddScoped<IGoalService, GoalService>();
+            builder.Services.AddScoped<ISyncService, SyncService>();
         }
     }
 }
